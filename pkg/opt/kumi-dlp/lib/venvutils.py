@@ -5,7 +5,7 @@ class Venv:
         base = Path.home() / ".local" / "share" / "venvutils"
         venv_dir = base / venvpath
         self.venv_python = venv_dir / "bin" / "python"
-        if not venv_dir.exists:
+        if not venv_dir.exists():
             subprocess.run([sys.executable,"-m","venv",f".local/share/venvutils/path","--system-site-packages"])
         subprocess.run([self.venv_python,"-m","pip","install","-r",requirements_path])
     def activate(self):
