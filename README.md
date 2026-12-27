@@ -4,6 +4,9 @@
 
 yt-dlp is a powerful command-line tool for downloading videos and audio from YouTube and hundreds of other sites. It's pretty amazing, but it's kinda a pain to handle cookies, updates and all that technical stuff. So, I made a GUI window for it :3. Just enter the link and it scoops the file for you.
 
+### IMPORTANT!!!
+This project is a work in progress and not ready for use yet.
+
 ### Features
 
 - **Easy cookie handling**: Import cookies from your browser, so you don't get a headache trying to download age-restricted or members-only videos you can already watch. Yay!
