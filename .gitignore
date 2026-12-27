@@ -1,2 +1,2 @@
 *.deb
-pkg/opt/kumi-dlp/lib/__pycache__
+pkg/opt/kumi-dlp/lib/__pycache__/*
