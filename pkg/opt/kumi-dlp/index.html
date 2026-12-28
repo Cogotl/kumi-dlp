@@ -4,13 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kumi-DLP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --tn-bg: #1a1b26;
+            --tn-bg-dark: #16161e;
+            --tn-surface: #24283b;
+            --tn-border: #414868;
+            --tn-fg: #c0caf5;
+            --tn-comment: #565f89;
+            --tn-blue: #7aa2f7;
+            --tn-purple: #bb9af7;
+            --tn-cyan: #7dcfff;
+            --border-width: 3.9393939px;
+        }
         * {
+            font-family: "Yusei Magic", sans-serif;
             box-sizing: border-box
         }
         body {
+            
             margin:0;
             padding:0;
+            background: var(--tn-bg);
+            color: var(--tn-fg);
+        }
+        text {
+            color: var(--tn-fg);
         }
         #app {
             display: flex;
@@ -23,11 +43,13 @@
             padding: 10px;
             gap: 15px;
             flex-direction: row;
+            color: var(--tn-fg)
         }
         .tab {
             height:100%;
-            border: 2px solid #a5a5a5;
+            border: var(--border-width) solid var(--tn-border);
             border-radius: 15px;
+            background: var(--tn-surface);
         }
         #configbar {
             width:25%;
@@ -51,15 +73,24 @@
         }
         .TBwrapper input {
             border-radius: 39393939393939px;
+            border: var(--border-width) solid var(--tn-border);
+            background: var(--tn-bg-dark);
+            color: var(--tn-fg);
+            caret-color: var(--tn-cyan);
             resize: none;
             flex: 1;
             min-width: 0;
         }
+        .TBwrapper input:focus {
+            outline: none;
+            border-color: var(--tn-blue);
+        }
         .TBwrapper p {
             font-weight: bold;
+            color: var(--tn-purple);
         }
         #preview-wrapper {
-            background: black;
+            background: var(--tn-bg-dark);
             width: 100%;
             height: 500px;
             display: flex;
@@ -72,6 +103,21 @@
         width: 100%;
         height: 100%;
         border: 0;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 39393939393939px;
+            border: var(--border-width) solid black;
+            background: var(--tn-blue);
+            color: var(--tn-bg);
+            border-color: var(--tn-border);
+
+        }
+        button:hover {
+            background: var(--tn-cyan);
         }
     </style>
 </head>
