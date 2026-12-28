@@ -4,7 +4,7 @@ from pathlib import Path
 class Downloader:
     def __init__(self):
         self._current_dir=Path(__file__).parent
-        requirements_path=self._current_dir/'lib'/'requirements.txt'
+        requirements_path=self._current_dir/'lib'
         self._kumi_venv=Venv("kumi-dlp",requirements_path)
         self._kumi_venv.activate()
     def downloadYT(URL):
