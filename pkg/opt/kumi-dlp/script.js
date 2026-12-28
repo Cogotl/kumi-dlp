@@ -1,7 +1,7 @@
 const vidPreview=document.getElementById("preview");
 const vidLink=document.getElementById("VideoLink");
 const ytRegex = /(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/;
-vidPreview.src="./missing.html";
+vidPreview.src="./missing.html?errType=NoURL";
 vidLink.addEventListener("input", () => {
     updateLink();
 });
@@ -11,7 +11,7 @@ function procYT(link) {
     console.log(`Video ID detected: ${id}`)
     var dat = {
         "thumbnailLink":`https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-        "preveiwLink":`https://www.youtube.com/embed/${id}`,
+        "previewLink":`https://www.youtube.com/embed/${id}`,
         "dlLink":`https://www.youtube.com/watch?v=${id}`};
     return dat
 }

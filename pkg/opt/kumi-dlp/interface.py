@@ -1,4 +1,4 @@
-import webview, threading, os
+import webview, threading, os, sys
 from lib.venvutils import Venv
 from pathlib import Path
 class Downloader:
@@ -15,6 +15,6 @@ class Downloader:
 if __name__ == '__main__':
     workingDir=Path.cwd()
     kumi_dl=Downloader()
-    webview.create_window('Kumi-dlp', 'index.html')
-    webview.expose(kumi_dl.downloadYT) #expose the yt download function.
+    application=webview.create_window('Kumi-dlp', 'index.html')
+    application.expose(kumi_dl.downloadYT) #expose the yt download function.
     webview.start(http_server=True)
