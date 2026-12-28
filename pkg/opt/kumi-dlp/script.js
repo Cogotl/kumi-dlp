@@ -10,7 +10,8 @@ function procYT(link) {
     const id = match ? match[1] : null;
     console.log(`Video ID detected: ${id}`)
     var dat = {
-        "previewLink":`https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        "thumbnailLink":`https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        "preveiwLink":`https://www.youtube.com/embed/${id}`,
         "dlLink":`https://www.youtube.com/watch?v=${id}`};
     return dat
 }
