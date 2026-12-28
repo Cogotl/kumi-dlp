@@ -1,0 +1,6 @@
+{
+    "NoURL":"Please enter a video URL.",
+    "Copyright":"The video URL entered is copyrighted. Downloading is still supported, but the preview will not load",
+    "InvalidURL":"The URL entered is an invalid URL. Please check that the video you entered exists on youtube",
+    "HiddenVideo":"The video you entered is a hidden or private video. Downloading this video is not supported."
+}
