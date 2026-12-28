@@ -9,5 +9,6 @@ class Venv:
             subprocess.run([sys.executable,"-m","venv",venv_dir,"--system-site-packages"])
         subprocess.run([self.venv_python,"-m","pip","install","-r",requirements_path])
     def activate(self):
-        if sys.prefix != sys.base_prefix:
+        if sys.prefix == sys.base_prefix:
+            print("activating venv.")
             os.execv(self.venv_python, [self.venv_python] + sys.argv)
