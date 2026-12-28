@@ -1,19 +1,20 @@
 import webview, threading, os
 from lib.venvutils import Venv
 from pathlib import Path
+class Downloader:
+    def __init__(self):
+        self._current_dir=Path(__file__).parent
+        requirements_path=self._current_dir/'lib'/'requirements.txt'
+        self._kumi_venv=Venv("kumi-dlp",requirements_path)
+        self._kumi_venv.activate()
+    def downloadYT(URL):
+        from yt_dlp import YoutubeDL
+        with YoutubeDL() as ydl:
+            ydl.download([URL])
 
 if __name__ == '__main__':
-    current_dir=Path(__file__).parent
-    requirements_path=current_dir/'lib'/'requirements.txt'
-    kumi_venv=Venv("kumi-dlp",requirements_path)
-    kumi_venv.activate()
-    from yt_dlp import YoutubeDL
-    def downloadYT(URL):
-        list_url=[URL]
-        with YoutubeDL() as ydl:
-            ydl.download(list_url)
-    def thread_yt_dowload(URL):
-        threading.Thread(target=downloadYT,args=URL)
-    downloadYT("https://www.youtube.com/watch?v=jNQXAC9IVRw")
+    workingDir=Path.cwd()
+    kumi_dl=Downloader()
     webview.create_window('Kumi-dlp', 'index.html')
+    webview.expose(kumi_dl.downloadYT) #expose the yt download function.
     webview.start(http_server=True)
