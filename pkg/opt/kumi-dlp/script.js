@@ -4,12 +4,22 @@ const ytReady = new Promise(done => {
 const pyReady = new Promise(done => {
     window.addEventListener("pywebviewready", done);
 });
-function setTheme(theme){
-    document.getElementById("theme").href=`themes/${theme}.css`
-}
+const cb=document.getElementById("configbar")
 setTheme("purpleNightDark")//preload
 async function main(){
-    const pwv=window.pywebview.api
+    const pwv=window.pywebview.api;
+    ["downloads","appearance"].forEach(item=>{
+        const button=document.createElement("button")
+        button.onclick=async()=>{
+            try{
+                result=await pwv.openConfig(item)
+            }catch(e){
+                alert(`Effor: ${e}`)
+            }
+        }
+        button.textContent=item
+        cb.appendChild(button)
+    })
     const vidPreview=document.getElementById("preview");
     const vidLink=document.getElementById("VideoLink");
     const ytRegex = /(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/;

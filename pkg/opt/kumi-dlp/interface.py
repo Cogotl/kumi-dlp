@@ -1,7 +1,9 @@
-import webview, threading, os, sys, json
+import webview, json
 from lib.venvutils import Venv
-from lib.confutils import readConf,writeConf
+from lib.confutils import readConf,writeConf,CONFILES
 from pathlib import Path
+class MysteriousError(Exception):
+    """A mysterious error"""
 class Downloader:
     def __init__(self):
         self._current_dir=Path(__file__).parent
@@ -33,11 +35,18 @@ class Downloader:
         }
         with YoutubeDL(options) as ydl:
             ydl.download([URL])
+def openConfig(page):
+    if page in CONFILES:
+        configManager=webview.create_window('Kumi-dlp config', f'config.html?conf={page}',width=640,height=360,resizable=False)
+        configManager.expose(readConf, writeConf)
+    else:
+        raise MysteriousError("not a valid configuration page")
+    
 
 if __name__ == '__main__':
     workingDir=Path.cwd()
     video_DL_path=Path.cwd()/"output"
     kumi_dl=Downloader()
-    application=webview.create_window('Kumi-dlp', 'index.html')
-    application.expose(kumi_dl.downloadYT, readConf, writeConf)#expose functions
+    application=webview.create_window('Kumi-dlp', 'index.html',width=1200, height=750, min_size=(1200,750))
+    application.expose(kumi_dl.downloadYT, readConf, writeConf, openConfig)#expose functions
     webview.start(http_server=True)
