@@ -32,7 +32,7 @@ Only download content you have the right to download, and respect each site's te
 ### AI use disclaimer
 > "Imagine a world where AI slopcode is so prevalent that actual humans need to say that they did the work themselves... Oh wait, it's **this** world" - Cogotl
 
-This project is primarily coded by an ORGANIC human brain, using HUMAN traits like BODY HEAT and BURNOUT. AI assistance was kept to a minimum, and was primarily used for debugging hints and **minimal** CSS styling within the config menu.
+This project is primarily coded by an ORGANIC human brain, using HUMAN traits like BODY HEAT and BURNOUT. AI assistance was kept to a minimum, and was primarily used for debugging hints and **minimal** CSS styling within the config menu. I did my best not to rely on AI.
 
 ### License
 Kumi-DLP's code, assets and whatnot are available under the Apache 2.0 license (see LICENSE for details). All individual requirements and dependencies, like yt-dlp, are under their own licenses and remain the intellectual property of their creators.
