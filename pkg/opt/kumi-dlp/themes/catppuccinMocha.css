@@ -1,0 +1,11 @@
+:root {
+    --bg: #1e1e2e;
+    --bg-inset: #181825;
+    --surface: #313244;
+    --border: #585b70;
+    --fg: #cdd6f4;
+    --comment: #6c7086;
+    --accent: #cba6f7;
+    --accent-bright: #f5c2e7;
+    --label: #b4befe;
+}

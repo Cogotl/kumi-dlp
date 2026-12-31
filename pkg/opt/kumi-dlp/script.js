@@ -4,13 +4,22 @@ const ytReady = new Promise(done => {
 const pyReady = new Promise(done => {
     window.addEventListener("pywebviewready", done);
 });
-
-Promise.all([ytReady, pyReady]).then(() => {
+function setTheme(theme){
+    document.getElementById("theme").href=`themes/${theme}.css`
+}
+setTheme("purpleNightDark")//preload
+async function main(){
     const pwv=window.pywebview.api
     const vidPreview=document.getElementById("preview");
     const vidLink=document.getElementById("VideoLink");
     const ytRegex = /(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/;
     //create the downloade button :3
+    try{
+        const theme= await pwv.readConf("appearance","theme");
+        setTheme(theme)
+    }catch(e){
+        alert(`Error in loading theme:\n${e}`)
+    }
     const dlb=document.createElement("button")
     dlb.className="dlb"
     dlb.id="button"
@@ -71,5 +80,6 @@ Promise.all([ytReady, pyReady]).then(() => {
         const errType = ERROR_CODES[e.data] ?? "MysteriousError";
         vidPreview.src=`./missing.html?errType=${errType}`;
     }
-});
+}
+Promise.all([ytReady, pyReady]).then(main).catch(e => alert(`Kumi fell over: ${e}`));
 

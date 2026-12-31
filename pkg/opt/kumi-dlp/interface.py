@@ -52,6 +52,13 @@ if __name__ == '__main__':
                 "browser":"firefox",#Firefox <3
                 "easter":"egg"
             }
+        },
+        "appearance":{
+            "path":config_dir/"appearance.json",
+            "default":{
+                "theme":"purpleNightDark",
+                "easter":"egg"
+            }
         }
     }
     for conf_file in CONFILES:
