@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kumi-dlp
+Comment=Download videos with yt-dlp
+Exec=kumi-dlp
+Icon=kumi-dlp
+Terminal=false
+Categories=Network;
+StartupWMClass=Interface.py
