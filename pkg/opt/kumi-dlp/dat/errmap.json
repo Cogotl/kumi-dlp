@@ -1,6 +1,8 @@
 {
     "NoURL":"Please enter a video URL.",
-    "Copyright":"The video URL entered is copyrighted. Downloading is still supported, but the preview will not load",
+    "NoEmbed":"The owner of the video blocked embeds. This video is likely (but not always) a copyrighted music video. Downloading is still supported, but the preview will not load",
     "InvalidURL":"The URL entered is an invalid URL. Please check that the video you entered exists on youtube",
-    "HiddenVideo":"The video you entered is a hidden or private video. Downloading this video is not supported."
+    "NoVideo":"The video entered does not exist, or is private. Downloading this video is not supported.*",
+    "HTML":"You don't have a HTML player. How. Hint: Try installing the Gstreamer plugins. If they are uninstalled. They kinda are a dependency here tho...",
+    "MysteriousError":"An ERROR so MYSTERIOUS that NOBODY knows what it IS... Or a typo."
 }
