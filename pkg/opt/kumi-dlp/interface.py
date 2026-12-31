@@ -7,7 +7,7 @@ class Downloader:
         requirements_path=self._current_dir/'lib'
         self._kumi_venv=Venv("kumi-dlp",requirements_path)
         self._kumi_venv.activate()
-    def downloadYT(self,URL,type,browser):
+    def downloadYT(self,URL,export_loc,browser):
         from yt_dlp import YoutubeDL
         BROWSERS = {
             "firefox": "firefox",
@@ -21,14 +21,14 @@ class Downloader:
             "safari": "safari",
             "best browser":"firefox"
         }
-        TYPES={
+        EXPORTS={
             "downloads":Path.home() / "Downloads",
             "cwd":Path.cwd()
 
         }
         options = {
             "cookiesfrombrowser": (BROWSERS.get(browser.lower()) if browser.lower() in BROWSERS else "firefox",), #ah yes the firefox hardcode
-            "paths": {"home": str(TYPES[type])},
+            "paths": {"home": str(EXPORTS[export_loc])},
         }
         with YoutubeDL(options) as ydl:
             ydl.download([URL])
@@ -61,7 +61,7 @@ if __name__ == '__main__':
     def readConf(config,key):
         with open (CONFILES[config]["path"],"r",encoding="utf-8") as f:
             read=json.load(f)
-            return read[key] if key in red else CONFILES[config]["default"]#emergency fallback :3
+            return read[key] if key in read else CONFILES[config]["default"]#emergency fallback :3
     def writeConf(config,key,val):
         with open (CONFILES[config]["path"],"r",encoding="utf-8") as f:
             conf_tmp=json.load(f)

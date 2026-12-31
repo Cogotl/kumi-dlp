@@ -1,2 +1,4 @@
 *.deb
 pkg/opt/kumi-dlp/lib/__pycache__/*
+pkg/opt/kumi-dlp/dat/config.json
+pkg/out/kumi-dlp/dat/config.json/output
