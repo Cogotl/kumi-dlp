@@ -17,18 +17,30 @@ CONFILES={
             "Export_loc":"downloads",
             "browser":"firefox",#Firefox <3
             "easter":"egg"
-        }
+        },
+        "force_overwrite":False
     },
     "appearance":{
         "path":config_dir/"appearance.json",
         "default":{
             "theme":"purpleNightDark",
             "easter":"egg"
-        }
+        },
+        "force_overwrite":False
+    },
+    "sizes":{ #hidden from the user
+        "path":config_dir/"sizes.json",
+        "default":{
+            "xmin":864,
+            "ymin":648,
+            "xdef":864,
+            "ydef":648
+        },
+        "force_overwrite":True
     }
 }
 for conf_file in CONFILES:
-    if not CONFILES[conf_file]["path"].exists():
+    if not CONFILES[conf_file]["path"].exists() or CONFILES[conf_file]["force_overwrite"]:
         with open (CONFILES[conf_file]["path"],"w",encoding="utf-8") as f:
             json.dump(CONFILES[conf_file]["default"],f)
 def readConf(config,key):

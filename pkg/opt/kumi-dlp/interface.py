@@ -47,6 +47,6 @@ if __name__ == '__main__':
     workingDir=Path.cwd()
     video_DL_path=Path.cwd()/"output"
     kumi_dl=Downloader()
-    application=webview.create_window('Kumi-dlp', 'index.html',width=1200, height=750, min_size=(1200,750))
+    application=webview.create_window('Kumi-dlp', 'index.html',width=readConf("sizes","xdef"),height=readConf("sizes","ydef"), min_size=(readConf("sizes","xmin"),readConf("sizes","ymin")))
     application.expose(kumi_dl.downloadYT, readConf, writeConf, openConfig)#expose functions
     webview.start(http_server=True)
