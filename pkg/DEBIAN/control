@@ -1,5 +1,5 @@
 Package: kumi-dlp
-Version: 0.1.0
+Version: 0.1.1
 Architecture: all
 Maintainer: Cogotl
 Depends: python3, python3-venv, python3-webview, python3-gi, ffmpeg, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0, gstreamer1.0-plugins-good, gstreamer1.0-libav
