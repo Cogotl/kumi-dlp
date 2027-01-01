@@ -13,16 +13,16 @@ class Downloader:
     def downloadYT(self,URL,export_loc,browser):
         from yt_dlp import YoutubeDL
         BROWSERS = {
-            "firefox": "firefox",
-            "chrome": "chrome",
-            "google chrome": "chrome",
-            "chromium": "chromium",
-            "brave": "brave",
-            "opera": "opera",
-            "vivaldi": "vivaldi",
-            "whale": "whale",
-            "safari": "safari",
-            "best browser":"firefox"
+            "firefox": ("firefox",),
+            "chrome": ("chrome",),
+            "google chrome": ("chrome",),
+            "chromium": ("chromium",),
+            "brave": ("brave",),
+            "opera": ("opera",),
+            "vivaldi": ("vivaldi",),
+            "whale": ("whale",),
+            "safari": ("safari",),
+            "best browser":("firefox",),
         }
         EXPORTS={
             "downloads":Path.home() / "Downloads",
@@ -30,7 +30,7 @@ class Downloader:
 
         }
         options = {
-            "cookiesfrombrowser": (BROWSERS.get(browser.lower()) if browser.lower() in BROWSERS else "firefox",), #ah yes the firefox hardcode
+            "cookiesfrombrowser": BROWSERS.get(browser.lower()) if browser.lower() in BROWSERS else ("firefox",), #ah yes the firefox hardcode
             "paths": {"home": str(EXPORTS[export_loc])},
         }
         with YoutubeDL(options) as ydl:
