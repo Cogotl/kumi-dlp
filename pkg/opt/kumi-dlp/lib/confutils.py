@@ -34,7 +34,7 @@ for conf_file in CONFILES:
 def readConf(config,key):
     with open (CONFILES[config]["path"],"r",encoding="utf-8") as f:
         read=json.load(f)
-        return read[key] if key in read else CONFILES[config]["default"]#emergency fallback :3
+        return read[key] if key in read else CONFILES[config]["default"][key]#emergency fallback :3
 def writeConf(config,key,val):
     with open (CONFILES[config]["path"],"r",encoding="utf-8") as f:
         conf_tmp=json.load(f)
